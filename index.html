@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dominus Furniture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --dark:   #1a1008;
+      --brown1: #3b1f0a;
+      --brown2: #7a4f2d;
+      --brown3: #b07d4e;
+      --gold:   #c9a05a;
+      --cream:  #f5ede0;
+      --light:  #fdf8f2;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:var(--light); color:var(--dark); }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; width:100%; z-index:100;
+      background:rgba(26,16,8,0.96); backdrop-filter:blur(8px);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 6%; height:70px;
+    }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--gold); letter-spacing:4px; }
+    .nav-logo span { font-size:.65rem; display:block; letter-spacing:7px; color:var(--brown3); font-family:'Inter',sans-serif; font-weight:300; }
+    .nav-links { display:flex; gap:2.2rem; list-style:none; }
+    .nav-links a { color:var(--cream); text-decoration:none; font-size:.85rem; font-weight:300; letter-spacing:.5px; transition:.2s; }
+    .nav-links a:hover { color:var(--gold); }
+
+    /* HERO */
+    .hero {
+      height:100vh;
+      background:linear-gradient(160deg, var(--dark) 0%, var(--brown1) 55%, var(--brown2) 100%);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:0 6%; position:relative; overflow:hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0;
+      background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23c9a05a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-tag {
+      font-size:.7rem; letter-spacing:6px; color:var(--gold);
+      text-transform:uppercase; margin-bottom:1.5rem;
+      border:1px solid rgba(201,160,90,0.3); padding:.4rem 1.4rem; border-radius:2px;
+    }
+    .hero h1 {
+      font-family:'Playfair Display',serif;
+      font-size:clamp(2.8rem,8vw,6rem); color:var(--cream); line-height:1.1; margin-bottom:.6rem;
+    }
+    .hero h1 em { color:var(--gold); font-style:normal; }
+    .hero-sub { font-size:1rem; color:rgba(245,237,224,0.6); margin-bottom:2.5rem; font-weight:300; max-width:520px; line-height:1.7; }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+    .btn-primary { background:var(--gold); color:var(--dark); padding:.85rem 2rem; border:none; border-radius:2px; font-family:'Inter',sans-serif; font-size:.9rem; font-weight:600; cursor:pointer; text-decoration:none; transition:.25s; letter-spacing:.5px; }
+    .btn-primary:hover { background:var(--brown3); color:var(--cream); }
+    .btn-outline { border:1px solid var(--gold); color:var(--gold); padding:.85rem 2rem; border-radius:2px; font-family:'Inter',sans-serif; font-size:.9rem; cursor:pointer; text-decoration:none; transition:.25s; background:transparent; letter-spacing:.5px; }
+    .btn-outline:hover { background:var(--gold); color:var(--dark); }
+
+    /* TRUST */
+    .trust { background:var(--brown1); padding:1.2rem 6%; display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; }
+    .trust-item { color:var(--cream); font-size:.82rem; display:flex; align-items:center; gap:.5rem; letter-spacing:.3px; }
+    .trust-item span { color:var(--gold); }
+
+    /* SECTION BASE */
+    section { padding:85px 6%; }
+    .section-label { font-size:.7rem; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:.5rem; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.8rem); color:var(--dark); margin-bottom:1rem; }
+    .section-line { width:50px; height:2px; background:var(--gold); margin-bottom:2.5rem; }
+
+    /* CATEGORIES */
+    .categories { background:var(--light); }
+    .cat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.2rem; }
+    .cat-card { background:var(--cream); border:1px solid rgba(176,125,78,0.2); border-radius:4px; padding:2rem 1.5rem; text-align:center; cursor:pointer; transition:.25s; }
+    .cat-card:hover { border-color:var(--gold); transform:translateY(-4px); box-shadow:0 8px 24px rgba(59,31,10,0.12); }
+    .cat-icon { font-size:2rem; margin-bottom:.8rem; }
+    .cat-name { font-weight:600; color:var(--brown1); font-size:.95rem; letter-spacing:.5px; }
+    .cat-count { font-size:.78rem; color:var(--brown3); margin-top:.3rem; }
+
+    /* PRODUCTS */
+    .products { background:var(--cream); }
+    .filter-bar { display:flex; gap:.7rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .filter-btn { padding:.45rem 1.2rem; border:1px solid var(--brown3); background:transparent; color:var(--brown2); border-radius:2px; cursor:pointer; font-family:'Inter',sans-serif; font-size:.82rem; transition:.2s; letter-spacing:.3px; }
+    .filter-btn.active, .filter-btn:hover { background:var(--brown2); color:var(--cream); border-color:var(--brown2); }
+    .product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1.5rem; }
+    .product-card { background:#fff; border-radius:4px; overflow:hidden; border:1px solid rgba(176,125,78,0.15); transition:.25s; }
+    .product-card:hover { box-shadow:0 10px 30px rgba(59,31,10,0.15); transform:translateY(-3px); }
+    .product-img { width:100%; height:220px; background:linear-gradient(135deg,#c9a05a22,#7a4f2d33); display:flex; align-items:center; justify-content:center; font-size:3rem; color:var(--brown3); }
+    .product-img img { width:100%; height:100%; object-fit:cover; }
+    .product-info { padding:1.2rem; }
+    .product-tag { font-size:.68rem; letter-spacing:3px; color:var(--gold); text-transform:uppercase; }
+    .product-name { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--dark); margin:.3rem 0; }
+    .product-source { font-size:.75rem; color:var(--brown3); margin-bottom:.8rem; }
+    .product-footer { display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--cream); padding-top:.8rem; margin-top:.5rem; }
+    .product-price { font-weight:600; color:var(--brown1); font-size:1rem; }
+    .product-price small { font-size:.72rem; font-weight:300; color:var(--brown3); }
+    .btn-order { background:var(--brown2); color:#fff; border:none; padding:.5rem 1rem; border-radius:2px; cursor:pointer; font-family:'Inter',sans-serif; font-size:.8rem; transition:.2s; text-decoration:none; display:inline-block; letter-spacing:.3px; }
+    .btn-order:hover { background:var(--gold); color:var(--dark); }
+
+    /* WHY */
+    .why { background:var(--dark); }
+    .why .section-title { color:var(--cream); }
+    .why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; margin-top:1rem; }
+    .why-card { border:1px solid rgba(201,160,90,0.2); padding:1.8rem; border-radius:4px; }
+    .why-icon { font-size:2rem; margin-bottom:1rem; }
+    .why-title { font-family:'Playfair Display',serif; color:var(--gold); font-size:1.05rem; margin-bottom:.5rem; }
+    .why-text { color:rgba(245,237,224,0.65); font-size:.88rem; line-height:1.75; font-weight:300; }
+
+    /* HOW */
+    .how { background:var(--light); }
+    .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem; margin-top:1rem; }
+    .step { text-align:center; padding:1rem; }
+    .step-num { width:50px; height:50px; border-radius:50%; background:var(--brown2); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:1.3rem; margin:0 auto 1rem; }
+    .step-title { font-weight:600; color:var(--brown1); margin-bottom:.4rem; letter-spacing:.3px; }
+    .step-text { font-size:.85rem; color:var(--brown3); line-height:1.65; }
+
+    /* CTA */
+    .cta-section { background:linear-gradient(135deg,var(--brown1),var(--brown2)); text-align:center; padding:90px 6%; }
+    .cta-section h2 { font-family:'Playfair Display',serif; color:var(--cream); font-size:clamp(1.8rem,4vw,2.5rem); margin-bottom:1rem; }
+    .cta-section p { color:rgba(245,237,224,0.7); margin-bottom:2rem; font-weight:300; }
+    .btn-whatsapp { display:inline-flex; align-items:center; gap:.7rem; background:#25D366; color:#fff; padding:1rem 2.5rem; border-radius:2px; font-family:'Inter',sans-serif; font-size:.95rem; font-weight:600; text-decoration:none; transition:.25s; letter-spacing:.5px; }
+    .btn-whatsapp:hover { background:#1da851; transform:translateY(-2px); }
+
+    /* FOOTER */
+    footer { background:var(--dark); color:rgba(245,237,224,0.45); text-align:center; padding:2rem 6%; font-size:.82rem; font-weight:300; letter-spacing:.3px; }
+    footer strong { color:var(--gold); }
+
+    /* MOBILE */
+    @media(max-width:680px){
+      .nav-links { display:none; }
+      .hero h1 { font-size:2.5rem; }
+      .trust { gap:1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DOMINUS <span>FURNITURE</span></div>
+  <ul class="nav-links">
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#products">Catalog</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Damietta Craftsmanship · Est. Egypt</div>
+  <h1>Furniture Built for<br/><em>Spaces That Matter</em></h1>
+  <p class="hero-sub">We connect you directly with Egypt's finest furniture craftsmen — premium materials, custom manufacturing, delivered to your door.</p>
+  <div class="hero-btns">
+    <a href="#products" class="btn-primary">Browse Catalog</a>
+    <a href="https://wa.me/201012675172" target="_blank" class="btn-outline">Talk to Us</a>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-item"><span>✓</span> Certified Quality Materials</div>
+  <div class="trust-item"><span>✓</span> Verified Damietta Craftsmen</div>
+  <div class="trust-item"><span>✓</span> Fully Custom Manufacturing</div>
+  <div class="trust-item"><span>✓</span> Export-Ready Shipping</div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-label">Browse by Category</div>
+  <h2 class="section-title">Our Collections</h2>
+  <div class="section-line"></div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="filterProducts('Bedroom')">
+      <div class="cat-icon">🛏️</div>
+      <div class="cat-name">Bedroom</div>
+      <div class="cat-count">Full sets & single pieces</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Living Room')">
+      <div class="cat-icon">🛋️</div>
+      <div class="cat-name">Living Room</div>
+      <div class="cat-count">Sofas & luxury seating</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Dining Room')">
+      <div class="cat-icon">🍽️</div>
+      <div class="cat-name">Dining Room</div>
+      <div class="cat-count">Tables & chair sets</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Office')">
+      <div class="cat-icon">💼</div>
+      <div class="cat-name">Office</div>
+      <div class="cat-count">Executive & professional</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Entrance')">
+      <div class="cat-icon">🚪</div>
+      <div class="cat-name">Entrance & Reception</div>
+      <div class="cat-count">First impressions matter</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('all')">
+      <div class="cat-icon">✨</div>
+      <div class="cat-name">All Products</div>
+      <div class="cat-count">Browse full catalog</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label">Dominus Catalog</div>
+  <h2 class="section-title">Featured Pieces</h2>
+  <div class="section-line"></div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('Bedroom',this)">Bedroom</button>
+    <button class="filter-btn" onclick="filterProducts('Living Room',this)">Living Room</button>
+    <button class="filter-btn" onclick="filterProducts('Dining Room',this)">Dining Room</button>
+    <button class="filter-btn" onclick="filterProducts('Office',this)">Office</button>
+    <button class="filter-btn" onclick="filterProducts('Entrance',this)">Entrance</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="section-label">Our Edge</div>
+  <h2 class="section-title">Why Dominus?</h2>
+  <div class="section-line"></div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <div class="why-title">Guaranteed Quality</div>
+      <div class="why-text">Every piece passes our quality check before it reaches you. We stand behind every order.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏭</div>
+      <div class="why-title">Direct from Damietta</div>
+      <div class="why-text">Access Egypt's furniture capital at factory prices — no middlemen, no compromise.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✏️</div>
+      <div class="why-title">Fully Custom</div>
+      <div class="why-text">Wood type, finish, fabric, dimensions — everything tailored to your exact specifications.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌍</div>
+      <div class="why-title">Export Ready</div>
+      <div class="why-text">We handle packaging and logistics for Gulf, Europe, and beyond. EXW Damietta available.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="section-label">The Process</div>
+  <h2 class="section-title">How It Works</h2>
+  <div class="section-line"></div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Browse the Catalog</div>
+      <div class="step-text">Explore our collections and find what suits your space</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Contact Us</div>
+      <div class="step-text">Send us the product reference via WhatsApp</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Customize</div>
+      <div class="step-text">Choose your material, finish, color & dimensions</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Receive Your Order</div>
+      <div class="step-text">Delivered to your door or port, safely and on time</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Ready to Order or Have a Question?</h2>
+  <p>Our team is available on WhatsApp for inquiries, custom requests, and export quotes.</p>
+  <a href="https://wa.me/201012675172?text=Hello,%20I'm%20interested%20in%20a%20product%20from%20Dominus%20Furniture." target="_blank" class="btn-whatsapp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp Us
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Dominus Furniture</strong> — All rights reserved | Damietta, Egypt</p>
+</footer>
+
+<script>
+  const products = [
+    { id:1, name:'Classic Bedroom Suite', cat:'Bedroom', price:'From $1,200', source:'Damietta Certified Workshop', emoji:'🛏️' },
+    { id:2, name:'Modern Bedroom Set', cat:'Bedroom', price:'From $980', source:'Damietta Certified Workshop', emoji:'🛏️' },
+    { id:3, name:'Royal Living Room Sofa', cat:'Living Room', price:'From $650', source:'Damietta Certified Workshop', emoji:'🛋️' },
+    { id:4, name:'7-Piece Living Room Set', cat:'Living Room', price:'From $1,800', source:'Damietta Certified Workshop', emoji:'🛋️' },
+    { id:5, name:'8-Seat Dining Table', cat:'Dining Room', price:'From $480', source:'Damietta Certified Workshop', emoji:'🍽️' },
+    { id:6, name:'Full Dining Room Set', cat:'Dining Room', price:'From $750', source:'Damietta Certified Workshop', emoji:'🍽️' },
+    { id:7, name:'Executive Office Desk', cat:'Office', price:'From $420', source:'Damietta Certified Workshop', emoji:'💼' },
+    { id:8, name:'Director Office Suite', cat:'Office', price:'From $680', source:'Damietta Certified Workshop', emoji:'💼' },
+    { id:9, name:'Classic Entrance Console', cat:'Entrance', price:'From $230', source:'Damietta Certified Workshop', emoji:'🚪' },
+    { id:10, name:'Hotel Reception Set', cat:'Entrance', price:'From $850', source:'Damietta Certified Workshop', emoji:'🚪' },
+  ];
+
+  function renderProducts(list) {
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = list.map(p => `
+      <div class="product-card">
+        <div class="product-img">${p.emoji}</div>
+        <div class="product-info">
+          <div class="product-tag">${p.cat}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-source">✦ ${p.source}</div>
+          <div class="product-footer">
+            <div class="product-price">${p.price} <small>· Custom Quote</small></div>
+            <a href="https://wa.me/201012675172?text=Hello,%20I'm%20interested%20in:%20${encodeURIComponent(p.name)}" target="_blank" class="btn-order">Order Now</a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterProducts(cat, btn) {
+    if(btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+    renderProducts(filtered);
+    if(btn) document.getElementById('products').scrollIntoView({behavior:'smooth'});
+  }
+
+  renderProducts(products);
+</script>
+</body>
+</html>
